@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hendra Wijaya</title><style>
+:root{color-scheme:light;--bg:#faf9f6;--surface:#fff;--ink:#1f2623;--soft:#5d6863;--faint:#8b9590;--line:#e7e6e1;--accent:#2f6f5e;--accent-soft:#eaf1ee;
+--good:#2e7d5b;--warn:#a8690a;--bad:#b3402e;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161816;--surface:#1e211f;--ink:#eceeec;--soft:#a3aca7;--faint:#7c8580;--line:#2c302d;--accent:#7dbfa9;--accent-soft:#22302b;
+--good:#63c298;--warn:#e0a94a;--bad:#ec8573;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1120px;margin:0 auto;padding:56px 32px 80px}
+header.top{margin-bottom:40px}header.top h1{margin:0;font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
+header.top p{margin:10px 0 0;color:var(--soft);font-size:15px;max-width:64ch}
+section{margin-top:44px}h2{margin:0 0 4px;font-size:19px;font-weight:650;letter-spacing:-.01em}h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.sub,.muted{color:var(--soft)}.sub{margin:0 0 16px;font-size:13.5px}small,.small{font-size:12.5px;color:var(--faint)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.num,td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.grid.two{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.stat .label{font-size:12.5px;color:var(--soft)}.stat .value{margin-top:6px;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .value .unit{margin-left:4px;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}.stat .delta{margin-top:6px;font-size:12.5px;color:var(--soft)}
+.up{color:var(--bad)}.down{color:var(--good)}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap}.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.tag.good::before{background:var(--good)}.tag.warn::before{background:var(--warn)}.tag.bad::before{background:var(--bad)}.tag.good,.tag.warn,.tag.bad{color:var(--ink)}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 16px;color:var(--soft);font-size:14px;max-width:72ch}.note strong{color:var(--ink);font-weight:600}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+td.wrap{white-space:normal;min-width:18em}thead th{font-size:12px;font-weight:600;color:var(--soft);background:var(--surface);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:var(--accent-soft)}tfoot td{font-weight:600;border-top:1px solid var(--line);border-bottom:0}
+th[data-sortable]{cursor:pointer;user-select:none}th[data-sortable]::after{content:"";display:inline-block;width:.9em;margin-left:2px;color:var(--faint)}
+th[aria-sort=ascending]::after{content:"↑"}th[aria-sort=descending]::after{content:"↓"}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.tools input,.tools select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-width:12em;outline:0}
+.tools input:focus,.tools select:focus{border-color:var(--accent)}
+.chip{font:inherit;font-size:13px;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.chip:hover{color:var(--ink)}.chip[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:9px 14px;align-items:center;font-size:13.5px}
+.bars .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bars .fill{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bars .fill.s2{background:var(--s2)}.bars .fill.s3{background:var(--s3)}.bars .fill.muted{background:var(--faint)}.bars .v{font-variant-numeric:tabular-nums;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:12.5px;color:var(--soft)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--accent)}
+.legend i.s2{background:var(--s2)}.legend i.s3{background:var(--s3)}.legend i.muted{background:var(--faint)}
+svg text{font:12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--soft)}
+footer.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}footer.foot p{margin:4px 0}
+@media (max-width:640px){.page{padding:32px 18px 56px}header.top h1{font-size:25px}.stat .value{font-size:25px}}
+@media print{body{background:#fff}.tools{display:none}.card,.table-wrap{break-inside:avoid}}
+</style></head><body><div class="page"><header class="top"><h1>Hendra Wijaya</h1><p>Warehouse Supervisor (SPV) &amp; Project Lead · Automotive EV, CKD/SKD, Omnichannel &amp; Industrial 3PL · North Jakarta, Indonesia</p></header>
+<div class="tools" style="justify-content:space-between;margin-bottom:28px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button type="button" class="chip" id="btn-lang-en" aria-pressed="true">English (Recruiter View)</button>
+    <button type="button" class="chip" id="btn-lang-id" aria-pressed="false">Bahasa Indonesia</button>
+    <button type="button" class="chip" id="btn-print">Print / Save PDF</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px">
+    <span class="tag good"><span data-lang="en">Open to Leadership Roles</span><span data-lang="id" hidden>Terbuka untuk Posisi Supervisor / Asst. Manager</span></span>
+    <a href="https://www.linkedin.com/in/hendwijs27/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="https://github.com/hendwijs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="mailto:hendrawijayasinulingga@gmail.com">hendrawijayasinulingga@gmail.com</a>
+  </div>
+</div>
+
+<div class="note">
+  <div data-lang="en">
+    <strong>Executive Summary:</strong> Results-driven <strong>Warehouse &amp; Supply Chain Supervisor (SPV)</strong> with <strong>4.5+ years of specialized logistics experience</strong> (5+ years total professional career) across <strong>Automotive EV Aftersales Parts, CKD/SKD Knock-Down Kits, CBU Logistics, Omnichannel E-Commerce, and Industrial 3PL Operations</strong>. Proven track record in leading teams of up to <strong>15 operations staff</strong>, executing <strong>facility relocations (Tangerang → Marunda)</strong>, scaling operations regionally (<strong>Jakarta &amp; RDC Surabaya</strong>), lifting inbound accuracy from <strong>59.21% to 100%</strong> with <strong>zero product damage</strong>, accelerating order turnaround by <strong>40%</strong>, and driving enterprise accounts representing <strong>75.57% automotive monthly revenue share</strong>. Recipient of the <strong>2026 Dedication Award (J&amp;T Cargo)</strong>.
+  </div>
+  <div data-lang="id" hidden>
+    <strong>Ringkasan Eksekutif:</strong> <strong>Warehouse &amp; Supply Chain Supervisor (SPV)</strong> berorientasi hasil dengan pengalaman <strong>4,5+ tahun di bidang logistik otomotif &amp; 3PL</strong> (5+ tahun total karier profesional) meliputi <strong>Suku Cadang EV, Komponen CKD/SKD, Logistik CBU, E-Commerce Omnichannel, dan Operasional Gudang Multi-Klien</strong>. Terbukti memimpin tim hingga <strong>15 personel per proyek</strong>, mengeksekusi <strong>relokasi fasilitas (Tangerang → Marunda)</strong>, membina operasional regional (<strong>Jakarta &amp; RDC Surabaya</strong>), meningkatkan akurasi inbound dari <strong>59,21% menjadi 100%</strong> dengan <strong>nol kerusakan barang</strong>, mempercepat proses order <strong>40%</strong>, serta mengelola akun otomotif bernilai tinggi (<strong>75.57% porsi pendapatan proyek</strong>). Penerima <strong>Dedication Award 2026 (J&amp;T Cargo)</strong>.
+  </div>
+</div>
+
+<section>
+  <h2>
+    <span data-lang="en">Key Career Impact</span>
+    <span data-lang="id" hidden>Pencapaian Utama</span>
+  </h2>
+  <p class="sub">
+    <span data-lang="en">Verified operational and commercial achievements across 6+ SPV projects and 3PL operations</span>
+    <span data-lang="id" hidden>Pencapaian operasional dan kontribusi proyek terukur di seluruh penugasan SPV &amp; operasional 3PL</span>
+  </p>
+  <div class="grid">
+    <div class="card stat">
+      <div class="label"><span data-lang="en">Inbound &amp; WMS Accuracy</span><span data-lang="id" hidden>Akurasi Inbound &amp; WMS</span></div>
+      <div class="value good">100<span class="unit">%</span></div>
+      <div class="delta">
+        <span data-lang="en">Up from 59.21% at BYD RDC Surabaya; 100% WMS migration accuracy &amp; zero product damage</span>
+        <span data-lang="id" hidden>Naik dari 59,21% di BYD RDC Surabaya; migrasi WMS 100% akurat &amp; nol kerusakan barang</span>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="label"><span data-lang="en">Automotive Revenue Share</span><span data-lang="id" hidden>Porsi Pendapatan Otomotif</span></div>
+      <div class="value">75.57<span class="unit">%</span></div>
+      <div class="delta">
+        <span data-lang="en">JETOUR (49.86%) + GEELY (25.71%) of monthly portfolio revenue</span>
+        <span data-lang="id" hidden>JETOUR (49.86%) + GEELY (25.71%) dari total pendapatan bulanan proyek</span>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="label"><span data-lang="en">Throughput &amp; Speed</span><span data-lang="id" hidden>Skala &amp; Kecepatan</span></div>
+      <div class="value">-40<span class="unit">%</span></div>
+      <div class="delta">
+        <span data-lang="en">Order turnaround (Wuling) · 150+ daily DOs · 175 dealers · 26 KD containers (JETOUR)</span>
+        <span data-lang="id" hidden>Proses order lebih cepat · 150+ DO/hari · 175 dealer · 26 kontainer KD (JETOUR)</span>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="label"><span data-lang="en">Workforce Leadership</span><span data-lang="id" hidden>Kepemimpinan Tim</span></div>
+      <div class="value">37<span class="unit"><span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></span></div>
+      <div class="delta">
+        <span data-lang="en">Directed &amp; trained across 6 SPV projects (up to 15 ops staff on BYD) + RDC Surabaya</span>
+        <span data-lang="id" hidden>Dipimpin &amp; dilatih di 6 proyek SPV (hingga 15 staf pada BYD) + RDC Surabaya</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>
+    <span data-lang="en">Project Portfolio &amp; Monthly Revenue Contribution</span>
+    <span data-lang="id" hidden>Portofolio Proyek &amp; Persentase Pendapatan Bulanan</span>
+  </h2>
+  <p class="sub">
+    <span data-lang="en">Aligned with project achievement records — estimated monthly revenue converted into percentage share per project</span>
+    <span data-lang="id" hidden>Diselaraskan dengan catatan pencapaian proyek — estimasi pendapatan dikonversi menjadi persentase kontribusi per bulan</span>
+  </p>
+
+  <div class="card" style="margin-bottom:18px">
+    <h3 style="margin-bottom:14px">
+      <span data-lang="en">Monthly Revenue Share per Project (% of Portfolio Monthly Revenue)</span>
+      <span data-lang="id" hidden>Persentase Pendapatan Bulanan per Proyek (% dari Total Pendapatan Bulanan Proyek)</span>
+    </h3>
+    <div class="bars">
+      <span><strong>JETOUR Project</strong> <span class="muted">(KD Parts · Oct 2024 – May 2025)</span></span>
+      <span class="track"><span class="fill" style="width:49.86%"></span></span>
+      <span class="v"><strong>49.86%</strong></span>
+
+      <span><strong>GEELY Project</strong> <span class="muted">(Spare Parts · Feb 2025 – Present)</span></span>
+      <span class="track"><span class="fill" style="width:25.71%"></span></span>
+      <span class="v"><strong>25.71%</strong></span>
+
+      <span><strong>MMT Project</strong> <span class="muted">(SATA Tools · Feb 2025 – Present)</span></span>
+      <span class="track"><span class="fill s3" style="width:8.57%"></span></span>
+      <span class="v"><strong>8.57%</strong></span>
+
+      <span><strong>Best Time Project</strong> <span class="muted">(Tires &amp; Equipment · Mar 2025 – Present)</span></span>
+      <span class="track"><span class="fill s3" style="width:8.33%"></span></span>
+      <span class="v"><strong>8.33%</strong></span>
+
+      <span><strong>SIHOO Project</strong> <span class="muted">(E-Commerce Chair · Feb 2025 – Jan 2026)</span></span>
+      <span class="track"><span class="fill s2" style="width:7.53%"></span></span>
+      <span class="v"><strong>7.53%</strong></span>
+    </div>
+    <p class="small" style="margin:12px 0 0">
+      <span data-lang="en">Note: Percentages represent each project's share of total monthly revenue across the 5 revenue-tracked projects (sum = 100.00%). BYD Project (Feb – Sep 2024) was an earlier foundational setup without disclosed monthly revenue allocation.</span>
+      <span data-lang="id" hidden>Catatan: Persentase menunjukkan porsi masing-masing proyek terhadap total estimasi pendapatan bulanan dari 5 proyek yang tercatat (total = 100,00%). Proyek BYD (Feb – Sep 2024) merupakan proyek fondasi awal tanpa alokasi pendapatan bulanan yang dipublikasikan.</span>
+    </p>
+  </div>
+
+  <div class="tools" data-pick="#portfolio-table" data-key="sector">
+    <button type="button" class="chip" data-value="" aria-pressed="true"><span data-lang="en">All Projects (8)</span><span data-lang="id" hidden>Semua Proyek (8)</span></button>
+    <button type="button" class="chip" data-value="automotive"><span data-lang="en">Automotive &amp; EV</span><span data-lang="id" hidden>Otomotif &amp; EV</span></button>
+    <button type="button" class="chip" data-value="industrial"><span data-lang="en">Industrial &amp; E-Commerce</span><span data-lang="id" hidden>Industri &amp; E-Commerce</span></button>
+    <button type="button" class="chip" data-value="greenfield"><span data-lang="en">Greenfield Setup</span><span data-lang="id" hidden>Setup Gudang Baru</span></button>
+  </div>
+  <div class="table-wrap">
+    <table id="portfolio-table" data-sort>
+      <thead>
+        <tr>
+          <th><span data-lang="en">Project / Client</span><span data-lang="id" hidden>Proyek / Klien</span></th>
+          <th><span data-lang="en">Warehouse Scope</span><span data-lang="id" hidden>Jenis Gudang</span></th>
+          <th><span data-lang="en">Duration</span><span data-lang="id" hidden>Durasi</span></th>
+          <th class="num"><span data-lang="en">Monthly Rev. Share</span><span data-lang="id" hidden>Porsi Pendapatan/Bln</span></th>
+          <th class="num"><span data-lang="en">Team Led</span><span data-lang="id" hidden>Tim Dipimpin</span></th>
+          <th><span data-lang="en">Key Verified Highlights</span><span data-lang="id" hidden>Pencapaian Utama</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-sector="automotive">
+          <td><strong>JETOUR Project</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>KD Parts Warehouse</td>
+          <td data-v="2024-10">Oct 2024 – May 2025</td>
+          <td class="num" data-v="49.86"><strong>49.86%</strong></td>
+          <td class="num" data-v="7">7 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">26 containers of KD parts, layout optimization, finance/procurement/customs/trucking coordination</span><span data-lang="id" hidden>26 kontainer KD parts, optimasi layout, koordinasi finance, procurement, bea cukai &amp; trucking</span></td>
+        </tr>
+        <tr data-sector="automotive">
+          <td><strong>GEELY Project</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>Spare Parts &amp; CBU</td>
+          <td data-v="2025-02">Feb 2025 – Present</td>
+          <td class="num" data-v="25.71"><strong>25.71%</strong></td>
+          <td class="num" data-v="7">7 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">Zero-to-full system build, 100% interim &amp; WMS migration accuracy, zero product damage</span><span data-lang="id" hidden>Pembangunan sistem dari nol, akurasi data &amp; migrasi WMS 100%, nol kerusakan barang</span></td>
+        </tr>
+        <tr data-sector="industrial">
+          <td><strong>MMT Project (SATA Tools)</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>SATA Tools Warehouse</td>
+          <td data-v="2025-02">Feb 2025 – Present</td>
+          <td class="num" data-v="8.57"><strong>8.57%</strong></td>
+          <td class="num" data-v="3">3 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">Built operations from zero system readiness, 100% inventory accuracy, zero damage</span><span data-lang="id" hidden>Setup operasional dari nol sistem, akurasi data 100%, nol kerusakan produk</span></td>
+        </tr>
+        <tr data-sector="industrial">
+          <td><strong>Best Time Project</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>Tire &amp; Equipments Warehouse</td>
+          <td data-v="2025-03">Mar 2025 – Present</td>
+          <td class="num" data-v="8.33"><strong>8.33%</strong></td>
+          <td class="num" data-v="2">2 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">Heavy/bulky storage layout, zero-to-live system build, 100% accuracy &amp; zero damage</span><span data-lang="id" hidden>Desain penyimpanan ban &amp; alat berat, sistem dari nol, akurasi 100% &amp; nol kerusakan</span></td>
+        </tr>
+        <tr data-sector="industrial">
+          <td><strong>SIHOO Project</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>E-Commerce Chair Warehouse</td>
+          <td data-v="2025-02">Feb 2025 – Jan 2026</td>
+          <td class="num" data-v="7.53"><strong>7.53%</strong></td>
+          <td class="num" data-v="3">3 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">Omnichannel B2B &amp; TikTok, Shopee, Tokopedia fulfillment; layout optimization; 100% accuracy</span><span data-lang="id" hidden>Logistik omnichannel B2B &amp; TikTok, Shopee, Tokopedia; optimasi layout; akurasi 100%</span></td>
+        </tr>
+        <tr data-sector="automotive">
+          <td><strong>BYD Project</strong><br><span class="small">SPV · J&amp;T Cargo</span></td>
+          <td>EV Spare Parts (JKT &amp; SBY)</td>
+          <td data-v="2024-02">Feb 2024 – Sep 2024</td>
+          <td class="num" data-v="-1"><span class="muted">—</span></td>
+          <td class="num" data-v="15">15 <span data-lang="en">staff</span><span data-lang="id" hidden>staf</span></td>
+          <td class="wrap"><span data-lang="en">Tangerang → Marunda relocation, 100% WMS migration accuracy, RDC Surabaya WMS/PDA training (59.21% → 100%)</span><span data-lang="id" hidden>Relokasi Tangerang → Marunda, migrasi WMS 100% akurat, training RDC Surabaya (59,21% → 100%)</span></td>
+        </tr>
+        <tr data-sector="greenfield">
+          <td><strong>Yamaha &amp; HiYi Technology</strong><br><span class="small">Project Lead · J&amp;T Cargo</span></td>
+          <td>Spare Parts Greenfield Setup</td>
+          <td data-v="2025-12">Dec 2025 – Jan 2026</td>
+          <td class="num" data-v="-1"><span class="muted">—</span></td>
+          <td class="num" data-v="0"><span class="muted">—</span></td>
+          <td class="wrap"><span data-lang="en">End-to-end greenfield setup from zero system readiness to full operational launch</span><span data-lang="id" hidden>Pembangunan gudang baru end-to-end dari nol kesiapan sistem hingga operasi penuh</span></td>
+        </tr>
+        <tr data-sector="automotive">
+          <td><strong>Wuling Motors (3PL)</strong><br><span class="small">Admin Staff · Puninar Anji NYK</span></td>
+          <td>Spare Parts &amp; KD Parts</td>
+          <td data-v="2022-03">Mar 2022 – Sep 2023</td>
+          <td class="num" data-v="-1"><span class="muted">—</span></td>
+          <td class="num" data-v="0"><span class="muted">—</span></td>
+          <td class="wrap"><span data-lang="en">-40% order turnaround, 50+ customer POs, 150 daily DOs, 175 nationwide dealers, Accurate ERP</span><span data-lang="id" hidden>Proses order -40% lebih cepat, 50+ PO pelanggan, 150 surat jalan/hari, 175 dealer, Accurate ERP</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>
+    <span data-lang="en">Professional Experience</span>
+    <span data-lang="id" hidden>Pengalaman Kerja</span>
+  </h2>
+  <p class="sub">
+    <span data-lang="en">Detailed achievements aligned with project delivery, WMS transformation, safety compliance, and team leadership</span>
+    <span data-lang="id" hidden>Pencapaian terperinci yang selaras dengan eksekusi proyek, transformasi WMS, kepatuhan K3, dan kepemimpinan tim</span>
+  </p>
+
+  <div style="display:grid;gap:16px">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
+        <div>
+          <h3>Warehouse Supervisor (SPV) — Multi-Client Projects</h3>
+          <div class="muted" style="font-size:13.5px">PT. Global Jet Supply Chain (J&amp;T Cargo) · Marunda Center &amp; Pluit, North Jakarta</div>
+        </div>
+        <span class="tag good">Oct 2024 – Present</span>
+      </div>
+      <ul data-lang="en" style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>JETOUR Project — KD Parts (Oct 2024 – May 2025 · 49.86% Monthly Rev. Share):</strong> Directed a <strong>7-person operations team</strong> to manage high-volume reception and layout optimization for <strong>26 containers of KD parts</strong>, driving seamless cross-functional coordination across Finance, Procurement, Customs Clearance, Trucking Vendors, and Jetour.</li>
+        <li><strong>GEELY Project — Spare Parts &amp; CBU (Feb 2025 – Present · 25.71% Monthly Rev. Share):</strong> Built warehouse operations from zero system readiness to full live implementation, maintaining <strong>100% interim Google Sheets accuracy</strong>, executing <strong>100% accurate WMS migration</strong> with zero product damage, and training a <strong>7-person team</strong>.</li>
+        <li><strong>MMT Project — SATA Tools (Feb 2025 – Present · 8.57% Monthly Rev. Share):</strong> Spearheaded greenfield SOP setup, zero-to-full system transition, <strong>100% data accuracy with zero product damage</strong>, and supervision of a <strong>3-person operations team</strong>.</li>
+        <li><strong>Best Time Project — Tires &amp; Equipment (Mar 2025 – Present · 8.33% Monthly Rev. Share):</strong> Designed specialized storage layouts for heavy and bulky tires/equipment, built operations from zero readiness, and trained a <strong>2-person team</strong> while sustaining <strong>100% accuracy and zero damage</strong>.</li>
+        <li><strong>SIHOO Project — E-Commerce Chairs (Feb 2025 – Jan 2026 · 7.53% Monthly Rev. Share):</strong> Led a <strong>3-person team (1 admin, 2 ops)</strong>, optimized facility layout, and managed <strong>omnichannel fulfillment across B2B, TikTok, Shopee, and Tokopedia</strong> with 100% data accuracy and zero damage.</li>
+        <li><strong>Special Projects &amp; Safety Leadership (2025 – 2026):</strong> Led greenfield setup for <strong>Yamaha &amp; HiYi Technology (Dec 2025 – Jan 2026)</strong>, directed the <strong>JIExpo EV Exhibition logistics project (Apr 2026)</strong> (container-to-towing EV unit handling), and led <strong>K3 &amp; fire safety (APAR)</strong> training.</li>
+      </ul>
+      <ul data-lang="id" hidden style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>Proyek JETOUR — KD Parts (Okt 2024 – Mei 2025 · Porsi Pendapatan 49.86%/bln):</strong> Memimpin &amp; melatih <strong>7 staf operasional</strong> dalam penerimaan dan optimasi layout gudang untuk <strong>26 kontainer suku cadang KD</strong>, serta mengoordinasikan alur lintas divisi dengan Finance, Procurement, Bea Cukai, vendor trucking, dan pihak Jetour.</li>
+        <li><strong>Proyek GEELY — Spare Parts &amp; CBU (Feb 2025 – Sekarang · Porsi Pendapatan 25.71%/bln):</strong> Membangun operasional dari nol kesiapan sistem hingga implementasi penuh, menjaga <strong>akurasi data sementara Google Sheets 100%</strong>, mengeksekusi <strong>migrasi WMS dengan akurasi 100%</strong> dan nol kerusakan barang, serta membina <strong>7 staf</strong>.</li>
+        <li><strong>Proyek MMT — SATA Tools (Feb 2025 – Sekarang · Porsi Pendapatan 8.57%/bln):</strong> Membangun SOP inti dari nol kesiapan sistem hingga berjalan penuh, mempertahankan <strong>akurasi data 100% tanpa kerusakan barang</strong>, dan memimpin <strong>3 staf operasional</strong>.</li>
+        <li><strong>Proyek Best Time — Ban &amp; Peralatan (Mar 2025 – Sekarang · Porsi Pendapatan 8.33%/bln):</strong> Merancang layout khusus barang berat dan berdimensi besar, membangun sistem dari nol, serta melatih <strong>2 staf</strong> dengan capaian <strong>akurasi 100% dan nol kerusakan</strong>.</li>
+        <li><strong>Proyek SIHOO — Kursi E-Commerce (Feb 2025 – Jan 2026 · Porsi Pendapatan 7.53%/bln):</strong> Memimpin <strong>3 personel (1 admin, 2 operasional)</strong>, mengoptimalkan tata letak rak, dan mengelola pengiriman <strong>omnichannel B2B serta TikTok, Shopee, dan Tokopedia</strong> dengan akurasi 100% dan nol kerusakan.</li>
+        <li><strong>Proyek Khusus &amp; Kepemimpinan K3 (2025 – 2026):</strong> Memimpin setup gudang baru <strong>Yamaha &amp; HiYi Technology (Des 2025 – Jan 2026)</strong>, menangani proyek logistik unit EV <strong>pameran JIExpo (Apr 2026)</strong> secara aman dan tepat waktu, serta memimpin pelatihan <strong>K3 &amp; APAR</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
+        <div>
+          <h3>Warehouse Supervisor (SPV) — BYD Project (EV Aftersales Parts)</h3>
+          <div class="muted" style="font-size:13.5px">PT. Global Jet Supply Chain (J&amp;T Cargo) · Tangerang → Marunda Center &amp; RDC Surabaya</div>
+        </div>
+        <span class="tag">Feb 2024 – Sep 2024</span>
+      </div>
+      <ul data-lang="en" style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>15-Person Team Leadership:</strong> Directed and trained a <strong>15-person warehouse operations team</strong> on end-to-end inbound, outbound, and inventory SOPs for BYD EV spare parts.</li>
+        <li><strong>Seamless Facility Relocation:</strong> Oversaw the end-to-end relocation of BYD spare parts inventory from the <strong>Tangerang warehouse to the Marunda warehouse</strong> with zero disruption and zero product damage.</li>
+        <li><strong>100% WMS Migration Accuracy:</strong> Maintained 100% interim data integrity via Google Sheets and verified 100% stock accuracy during <strong>WMS migration</strong>.</li>
+        <li><strong>Regional Capability Building (RDC Surabaya):</strong> Deployed to Gateway Surabaya to train SPV, admin, and operator staff on WMS &amp; PDA workflows—lifting initial inbound accuracy from <strong>59.21% to 100%</strong> via Tiered / Multi-Pass Counting.</li>
+      </ul>
+      <ul data-lang="id" hidden style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>Kepemimpinan Tim 15 Personel:</strong> Mengarahkan dan melatih <strong>15 staf operasional gudang</strong> dalam menjalankan SOP inbound, outbound, dan manajemen inventori suku cadang EV BYD.</li>
+        <li><strong>Relokasi Fasilitas Gudang:</strong> Memimpin pemindahan stok suku cadang BYD secara menyeluruh dan aman dari <strong>gudang Tangerang ke gudang Marunda</strong> tanpa hambatan operasional maupun kerusakan barang.</li>
+        <li><strong>Akurasi Migrasi WMS 100%:</strong> Menjaga akurasi data sementara 100% di Google Sheets serta memverifikasi stok <strong>100% akurat saat migrasi ke sistem WMS</strong>.</li>
+        <li><strong>Pembinaan Tim Regional (RDC Surabaya):</strong> Ditugaskan ke Gateway Surabaya untuk melatih tim SPV, admin, dan operator dalam penggunaan WMS &amp; PDA—meningkatkan akurasi inbound awal dari <strong>59,21% menjadi 100%</strong> dengan metode <em>Tiered / Multi-Pass Counting</em>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
+        <div>
+          <h3>Spareparts Warehouse Admin Staff (3PL Wuling Motors)</h3>
+          <div class="muted" style="font-size:13.5px">PT. Puninar Anji NYK Logistics Indonesia · GIIC Deltamas, Cikarang</div>
+        </div>
+        <span class="tag">Mar 2022 – Sep 2023</span>
+      </div>
+      <ul data-lang="en" style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>40% Faster Turnaround &amp; High-Volume Outbound:</strong> Streamlined PO processing from <strong>50+ customers</strong>—cutting order turnaround time by <strong>40%</strong>, issuing <strong>150+ delivery order documents daily</strong>, and maintaining a database of <strong>175 nationwide dealers</strong>.</li>
+        <li><strong>Cross-Team &amp; Packing Leadership:</strong> Supervised packing material workflows and coordinated daily dispatch (picking lists, packing lists, handover lists, casemarks) across inbound, outbound, checker, and transporter teams.</li>
+        <li><strong>Inventory, Claims &amp; ERP Purchasing:</strong> Executed periodic Stock Opname (STO), investigated customer claims to root cause, and processed vendor purchase requisitions in <strong>Accurate ERP</strong>.</li>
+      </ul>
+      <ul data-lang="id" hidden style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>Percepatan Order 40% &amp; Outbound Volume Tinggi:</strong> Menyederhanakan pemrosesan PO dari <strong>50+ pelanggan</strong>—memangkas waktu proses order sebesar <strong>40%</strong>, mengelola <strong>150+ dokumen surat jalan per hari</strong>, serta memelihara database <strong>175 dealer nasional</strong>.</li>
+        <li><strong>Koordinasi Lintas Tim &amp; Pengemasan:</strong> Memimpin proses pengemasan material serta menyiapkan <em>picking list</em>, <em>packing list</em>, <em>handover list</em>, dan <em>casemark</em> bersama tim inbound, outbound, <em>checker</em>, dan transporter.</li>
+        <li><strong>Inventori, Klaim &amp; Pembelian ERP:</strong> Melaksanakan Stock Opname (STO) berkala, menganalisis klaim pelanggan, serta memproses permintaan pembayaran vendor di <strong>Accurate ERP</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
+        <div>
+          <h3>
+            <span data-lang="en">Part-Time Mentor &amp; Earlier Education Career</span>
+            <span data-lang="id" hidden>Pengajar Paruh Waktu &amp; Pengalaman Pendidikan Sebelumnya</span>
+          </h3>
+          <div class="muted" style="font-size:13.5px">SMKS Mandiri Bekasi (Aug 2024 – Present) · Jenderal Sudirman, Alirena Papua &amp; Era Utama Foundations (2019 – 2021)</div>
+        </div>
+        <span class="tag">2019 – Present</span>
+      </div>
+      <ul data-lang="en" style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>Capability Building &amp; Digital Coaching:</strong> Coach vocational students part-time at SMKS Mandiri Bekasi in practical <strong>Microsoft Excel, Google Sheets, and English communication</strong>—directly reinforcing rapid warehouse staff onboarding and training.</li>
+        <li><strong>Cross-Cultural Leadership &amp; Planning (2019 – 2021):</strong> Spent 3 years teaching, coaching 15 dormitory students in Asmat (Papua), and leading curriculum planning in Medan, building resilience and bilingual communication excellence.</li>
+      </ul>
+      <ul data-lang="id" hidden style="margin:12px 0 0;padding-left:18px;color:var(--soft)">
+        <li><strong>Pembinaan Kemampuan Digital &amp; Bahasa:</strong> Membimbing siswa SMKS Mandiri Bekasi (paruh waktu) dalam penguasaan praktis <strong>Microsoft Excel, Google Sheets, dan Bahasa Inggris</strong>—memperkuat kemampuan pelatihan cepat bagi staf gudang.</li>
+        <li><strong>Komunikasi Lintas Budaya &amp; Perencanaan (2019 – 2021):</strong> Berpengalaman 3 tahun mengajar dan membina siswa di Asmat (Papua) serta Medan, membentuk ketangguhan kerja dan komunikasi dwibahasa yang efektif.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>
+    <span data-lang="en">Core Competencies &amp; Technical Stack</span>
+    <span data-lang="id" hidden>Kompetensi Inti &amp; Penguasaan Sistem</span>
+  </h2>
+  <p class="sub">
+    <span data-lang="en">Combining hands-on warehouse leadership with WMS/PDA execution, omnichannel logistics, and data analytics</span>
+    <span data-lang="id" hidden>Menggabungkan kepemimpinan operasional gudang, pengoperasian WMS/PDA, logistik omnichannel, dan analitik data</span>
+  </p>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-bottom:14px">
+        <span data-lang="en">Operational &amp; Analytical Strengths</span>
+        <span data-lang="id" hidden>Kekuatan Operasional &amp; Analitik</span>
+      </h3>
+      <div class="bars">
+        <span><span data-lang="en">WMS/PDA Migration &amp; Accuracy</span><span data-lang="id" hidden>Migrasi WMS/PDA &amp; Akurasi</span></span>
+        <span class="track"><span class="fill" style="width:98%"></span></span>
+        <span class="v">98%</span>
+
+        <span><span data-lang="en">Zero-to-Live Warehouse Setup</span><span data-lang="id" hidden>Setup Gudang dari Nol</span></span>
+        <span class="track"><span class="fill" style="width:96%"></span></span>
+        <span class="v">96%</span>
+
+        <span><span data-lang="en">Multi-Project &amp; Team Lead</span><span data-lang="id" hidden>Kepemimpinan Multi-Proyek</span></span>
+        <span class="track"><span class="fill s3" style="width:95%"></span></span>
+        <span class="v">95%</span>
+
+        <span><span data-lang="en">Excel, Google Sheets &amp; KPI</span><span data-lang="id" hidden>Excel, Sheets &amp; Pelaporan KPI</span></span>
+        <span class="track"><span class="fill s3" style="width:95%"></span></span>
+        <span class="v">95%</span>
+
+        <span><span data-lang="en">Cross-Functional &amp; English</span><span data-lang="id" hidden>Koordinasi &amp; Bahasa Inggris</span></span>
+        <span class="track"><span class="fill s2" style="width:95%"></span></span>
+        <span class="v">95%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px">
+        <span data-lang="en">Systems, Channels &amp; Domain Expertise</span>
+        <span data-lang="id" hidden>Sistem, Kanal &amp; Keahlian Khusus</span>
+      </h3>
+      <div style="display:grid;gap:10px;font-size:13.5px;color:var(--soft)">
+        <div>
+          <strong style="color:var(--ink)">WMS, ERP &amp; Omnichannel:</strong><br>
+          Warehouse Management System (WMS), PDA Barcode Scanning, Enterprise Resource Planning (ERP), Accurate Software, BigSeller System, B2B &amp; E-Commerce Fulfillment (TikTok, Shopee, Tokopedia)
+        </div>
+        <div>
+          <strong style="color:var(--ink)">Data &amp; Productivity:</strong><br>
+          Microsoft Excel (Pivot Tables, VLOOKUP/HLOOKUP, COUNTIFS), Google Sheets (Interim Inventory Control), Looker Studio, Microsoft Office &amp; Outlook, Canva &amp; Filmora
+        </div>
+        <div>
+          <strong style="color:var(--ink)"><span data-lang="en">Supply Chain Domains:</span><span data-lang="id" hidden>Bidang Rantai Pasok:</span></strong><br>
+          <span data-lang="en">EV Aftersales Spare Parts, CKD/SKD &amp; CBU Logistics, Facility Relocation, Warehouse Layout Optimization, FIFO/FEFO, Cycle Count &amp; STO, Customs &amp; Trucking Coordination, K3 &amp; Fire Safety (APAR)</span>
+          <span data-lang="id" hidden>Suku Cadang EV, Logistik CKD/SKD &amp; CBU, Relokasi Gudang, Optimasi Layout, FIFO/FEFO, Cycle Count &amp; STO, Koordinasi Bea Cukai &amp; Trucking, Kepatuhan K3 &amp; APAR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>
+    <span data-lang="en">Education, Award &amp; Certifications</span>
+    <span data-lang="id" hidden>Pendidikan, Penghargaan &amp; Sertifikasi</span>
+  </h2>
+  <p class="sub">
+    <span data-lang="en">Cumlaude academic credentials paired with continuous upskilling in leadership, project management, and data science</span>
+    <span data-lang="id" hidden>Fondasi akademik Cumlaude disertai sertifikasi berkelanjutan di bidang kepemimpinan, manajemen proyek, dan analitik data</span>
+  </p>
+  <div class="grid two">
+    <div class="card">
+      <h3><span data-lang="en">Education &amp; Recognition</span><span data-lang="id" hidden>Pendidikan &amp; Penghargaan</span></h3>
+      <div style="margin-top:12px;display:grid;gap:14px;font-size:14px">
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+            <strong>Dedication Award — J&amp;T Cargo</strong>
+            <span class="tag good">Apr 2026</span>
+          </div>
+          <div class="muted" style="font-size:13px">
+            <span data-lang="en">Awarded at J&amp;T Cargo Annual Gathering (Spike Air Dome PIK2) for outstanding dedication and multi-project delivery.</span>
+            <span data-lang="id" hidden>Penghargaan pada J&amp;T Cargo Annual Gathering (Spike Air Dome PIK2) atas dedikasi operasional dan keberhasilan multi-proyek.</span>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+            <strong>Pendidikan Profesi Guru (PPG) — English</strong>
+            <span class="tag">Sep – Dec 2025</span>
+          </div>
+          <div class="muted" style="font-size:13px">
+            Universitas Islam Nahdlatul Ulama (UNISNU) Jepara · <strong>Cumlaude</strong>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+            <strong>Bachelor of English Education (S.Pd.)</strong>
+            <span class="tag">2014 – 2018</span>
+          </div>
+          <div class="muted" style="font-size:13px">
+            University of HKBP Nommensen · <strong>GPA: 3.59 / 4.00 (Cumlaude)</strong> · PPA Scholarship &amp; Best Collegian Awardee
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span data-lang="en">Selected Certifications (14+)</span><span data-lang="id" hidden>Sertifikasi Profesional Pilihan (14+)</span></h3>
+      <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft);display:grid;gap:6px">
+        <li><strong>Transformational Leadership</strong> — DBS Berpijar × Future Skills Indonesia</li>
+        <li><strong>Project Management &amp; Scrum Framework</strong> — MySkill</li>
+        <li><strong>Leadership Fundamentals &amp; Leadership Communications</strong> — MySkill</li>
+        <li><strong>Talent Acquisition, Recruitment Process &amp; Employer Branding</strong> — MySkill</li>
+        <li><strong>Data Scientist</strong> — Dicoding Indonesia</li>
+        <li><strong>Microsoft Excel Basic to Advanced &amp; Data Manipulation</strong> — MySkill</li>
+        <li><strong>Administrative Professional &amp; Excel Data Processing</strong> — Pijar Mahir &amp; Yureka × Prakerja</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+    <div>
+      <h3>
+        <span data-lang="en">Connect for Warehouse &amp; Supply Chain Leadership Opportunities</span>
+        <span data-lang="id" hidden>Terhubung untuk Peluang Kepemimpinan Gudang &amp; Rantai Pasok</span>
+      </h3>
+      <p class="muted" style="margin:4px 0 0;font-size:13.5px">
+        <span data-lang="en">Target Roles: Warehouse Supervisor · Assistant Warehouse Manager · Logistics &amp; Supply Chain Project Lead</span>
+        <span data-lang="id" hidden>Target Posisi: Warehouse Supervisor · Assistant Warehouse Manager · Logistics &amp; Supply Chain Project Lead</span>
+      </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <a class="chip" href="https://www.linkedin.com/in/hendwijs27/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border-color:var(--accent);color:var(--accent)">Message on LinkedIn ↗</a>
+      <a class="chip" href="https://github.com/hendwijs" target="_blank" rel="noopener noreferrer" style="text-decoration:none">GitHub Profile ↗</a>
+      <a class="chip" href="mailto:hendrawijayasinulingga@gmail.com" style="text-decoration:none">Email Hendra ↗</a>
+    </div>
+  </div>
+</section>
+<footer class="foot"><p>Contact channels intentionally limited to LinkedIn (linkedin.com/in/hendwijs27/), GitHub (github.com/hendwijs), and Email (hendrawijayasinulingga@gmail.com); phone number and raw client IDR values are excluded for privacy and confidentiality.</p><p>Monthly revenue share percentages (JETOUR 49.86%, GEELY 25.71%, MMT 8.57%, Best Time 8.33%, SIHOO 7.53%; sum = 100.00%) are calculated from project monthly revenue records across the 5 revenue-tracked projects.</p></footer></div><script>
+(function(){
+  function val(cell){var t=(cell.dataset.v!==undefined?cell.dataset.v:cell.textContent).trim();var n=parseFloat(t.replace(/[,%\s]/g,""));return /^[-+]?[\d,.]+\s*%?$/.test(t)&&!isNaN(n)?n:t}
+  document.querySelectorAll("table[data-sort]").forEach(function(table){
+    var heads=table.tHead?Array.prototype.slice.call(table.tHead.rows[0].cells):[];
+    heads.forEach(function(th,i){th.setAttribute("data-sortable","");th.tabIndex=0;
+      function sort(){var asc=th.getAttribute("aria-sort")!=="ascending";heads.forEach(function(h){h.removeAttribute("aria-sort")});th.setAttribute("aria-sort",asc?"ascending":"descending");
+        var body=table.tBodies[0];Array.prototype.slice.call(body.rows).sort(function(a,b){var x=val(a.cells[i]),y=val(b.cells[i]);
+          var r=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),document.documentElement.lang);return asc?r:-r}).forEach(function(row){body.appendChild(row)})}
+      th.addEventListener("click",sort);th.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sort()}})})});
+  function apply(table){var q=(table._q||"").toLowerCase(),g=table._g||{};Array.prototype.slice.call(table.tBodies[0].rows).forEach(function(row){
+      var ok=!q||row.textContent.toLowerCase().indexOf(q)>=0;for(var k in g){if(g[k]&&row.getAttribute("data-"+k)!==g[k])ok=false}row.hidden=!ok});
+    table.dispatchEvent(new CustomEvent("filtered",{bubbles:true}))}
+  document.querySelectorAll("input[data-filter]").forEach(function(input){var table=document.querySelector(input.dataset.filter);if(!table)return;
+    input.addEventListener("input",function(){table._q=input.value;apply(table)})});
+  document.querySelectorAll("[data-pick]").forEach(function(group){var table=document.querySelector(group.dataset.pick),key=group.dataset.key;if(!table||!key)return;
+    function set(v){table._g=table._g||{};table._g[key]=v;apply(table)}
+    if(group.tagName==="SELECT"){group.addEventListener("change",function(){set(group.value)});return}
+    var chips=Array.prototype.slice.call(group.querySelectorAll("[data-value]"));
+    chips.forEach(function(chip){chip.addEventListener("click",function(){chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false")});set(chip.dataset.value)})})});
+})();
+</script><script>
+(function(){
+  var btnEn = document.getElementById("btn-lang-en");
+  var btnId = document.getElementById("btn-lang-id");
+  var btnPrint = document.getElementById("btn-print");
+  function setLang(lang){
+    document.querySelectorAll("[data-lang]").forEach(function(el){
+      el.hidden = (el.getAttribute("data-lang") !== lang);
+    });
+    btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    btnId.setAttribute("aria-pressed", lang === "id" ? "true" : "false");
+    document.documentElement.lang = lang;
+  }
+  if(btnEn && btnId){
+    btnEn.addEventListener("click", function(){ setLang("en"); });
+    btnId.addEventListener("click", function(){ setLang("id"); });
+  }
+  if(btnPrint){
+    btnPrint.addEventListener("click", function(){ window.print(); });
+  }
+})();
+</script></body></html>
